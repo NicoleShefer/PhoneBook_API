@@ -1,9 +1,12 @@
 import uuid
 import pytest
-import requests
 from configuration import TEST_USER_EMAIL, TEST_USER_PASSWORD, API_BASE_URL
+import requests
 from models.user import User
+from faker import Faker
+from models.contact import Contact
 
+faker = Faker()
 
 @pytest.fixture
 def auth_token():
@@ -31,5 +34,15 @@ def unique_email():
 def new_user(unique_email):
     return User(
         username=unique_email,
-        password="Aa12345!"
+        password="Aa123456!"
+    )
+@pytest.fixture
+def contact_data():
+    return Contact(
+        faker.first_name(),
+        faker.last_name(),
+        faker.email(),
+        faker.numerify("055#######"),
+        faker.street_address(),
+        faker.sentence(nb_words=4)
     )
